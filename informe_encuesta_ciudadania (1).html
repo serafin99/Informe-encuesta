@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe — Encuesta Ciudadanía y Participación</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a18; line-height: 1.6; }
+  .page { max-width: 740px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  h1 { font-size: 26px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { font-size: 15px; color: #5f5e5a; margin-bottom: 2rem; }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 2rem; }
+  .metric { background: #fff; border-radius: 10px; border: 0.5px solid #e0ded8; padding: 1rem 1.1rem; }
+  .metric-label { font-size: 12px; color: #888780; margin-bottom: 4px; }
+  .metric-value { font-size: 24px; font-weight: 600; color: #1a1a18; }
+  .metric-sub { font-size: 12px; color: #888780; margin-top: 2px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+  .pill { padding: 6px 16px; border-radius: 99px; font-size: 13px; cursor: pointer; border: 0.5px solid #ccc; background: #fff; color: #5f5e5a; transition: all 0.15s; }
+  .pill.active { background: #1D9E75; border-color: #1D9E75; color: #fff; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .section-title { font-size: 15px; font-weight: 600; color: #1a1a18; margin: 1.75rem 0 0.9rem; border-bottom: 0.5px solid #e0ded8; padding-bottom: 6px; }
+  .section-title:first-of-type { margin-top: 0; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bar-label { font-size: 13px; color: #5f5e5a; width: 200px; flex-shrink: 0; text-align: right; }
+  .bar-bg { flex: 1; height: 20px; background: #f1efe8; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-count { font-size: 13px; font-weight: 600; color: #1a1a18; min-width: 28px; }
+  .c-teal { background: #1D9E75; }
+  .c-purple { background: #7F77DD; }
+  .c-coral { background: #D85A30; }
+  .c-amber { background: #EF9F27; }
+  .c-blue { background: #378ADD; }
+  .c-green { background: #639922; }
+  .c-gray { background: #888780; }
+  .alert-box { border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
+  .alert-box.amber { background: #FAEEDA; }
+  .alert-box.amber .alert-title { color: #633806; }
+  .alert-box.amber .alert-body { color: #854F0B; }
+  .alert-box.green { background: #EAF3DE; }
+  .alert-box.green .alert-title { color: #27500A; }
+  .alert-box.green .alert-body { color: #3B6D11; }
+  .alert-box.blue { background: #E6F1FB; }
+  .alert-box.blue .alert-title { color: #0C447C; }
+  .alert-box.blue .alert-body { color: #185FA5; }
+  .alert-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .alert-body { font-size: 13px; line-height: 1.55; }
+  .quote-block { border-left: 2px solid #ccc; padding: 5px 0 5px 12px; margin: 6px 0; font-size: 13px; color: #5f5e5a; font-style: italic; }
+
+  /* ANÁLISIS */
+  .analisis-intro { font-size: 14px; color: #5f5e5a; margin-bottom: 2rem; line-height: 1.7; }
+  .analisis-section { margin-bottom: 2.5rem; }
+  .analisis-section h2 { font-size: 17px; font-weight: 600; color: #1a1a18; margin-bottom: 0.9rem; padding-bottom: 6px; border-bottom: 2px solid #1D9E75; }
+  .analisis-section h3 { font-size: 14px; font-weight: 600; color: #1a1a18; margin: 1.2rem 0 0.4rem; }
+  .analisis-section p { font-size: 14px; color: #2c2c2a; line-height: 1.8; margin-bottom: 0.8rem; }
+  .perfil-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 1rem 0 1.2rem; }
+  .perfil-card { background: #fff; border: 0.5px solid #e0ded8; border-radius: 10px; padding: 0.85rem 1rem; }
+  .perfil-card .plabel { font-size: 11px; color: #888780; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .perfil-card .pvalue { font-size: 14px; font-weight: 600; color: #1a1a18; }
+  .cita { background: #f0faf6; border-left: 3px solid #1D9E75; border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 10px 0; font-size: 13px; font-style: italic; color: #3b3b38; line-height: 1.6; }
+  .cita-nota { font-style: normal; font-size: 12px; color: #888780; margin-top: 4px; }
+  .clase-card { background: #fff; border: 0.5px solid #e0ded8; border-radius: 10px; padding: 1.2rem 1.3rem; margin-bottom: 1rem; }
+  .clase-num { font-size: 11px; font-weight: 600; color: #1D9E75; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .clase-titulo { font-size: 15px; font-weight: 600; color: #1a1a18; margin-bottom: 10px; }
+  .clase-body { font-size: 13px; color: #3b3b38; line-height: 1.7; }
+  .tags { margin-top: 10px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 99px; margin: 4px 4px 0 0; font-weight: 500; }
+  .tag-teal { background: #E1F5EE; color: #085041; }
+  .tag-purple { background: #EEEDFE; color: #3C3489; }
+  .tag-amber { background: #FAEEDA; color: #633806; }
+  .footer { margin-top: 3rem; font-size: 12px; color: #aaa; text-align: center; }
+
+  @media print {
+    .nav-pills { display: none; }
+    .tab-content { display: block !important; page-break-before: always; }
+    .tab-content:first-of-type { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Encuesta — Ciudadanía y Participación</h1>
+  <p class="subtitle">Resultados del grupo · 17 estudiantes · 2025</p>
+
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Estudiantes</div><div class="metric-value">17</div><div class="metric-sub">respuestas totales</div></div>
+    <div class="metric"><div class="metric-label">Edad más frecuente</div><div class="metric-value">13 años</div><div class="metric-sub">8 de 17 estudiantes</div></div>
+    <div class="metric"><div class="metric-label">Conexión en casa</div><div class="metric-value">88%</div><div class="metric-sub">tiene WiFi</div></div>
+    <div class="metric"><div class="metric-label">Dispositivo propio</div><div class="metric-value">76%</div><div class="metric-sub">solo celular</div></div>
+  </div>
+
+  <div class="nav-pills">
+    <div class="pill active" onclick="showTab('contexto',this)">Contexto</div>
+    <div class="pill" onclick="showTab('aprendizaje',this)">Aprendizaje</div>
+    <div class="pill" onclick="showTab('grupo',this)">Dinámica grupal</div>
+    <div class="pill" onclick="showTab('alertas',this)">Alertas</div>
+    <div class="pill" onclick="showTab('analisis',this)">Análisis</div>
+  </div>
+
+  <!-- CONTEXTO -->
+  <div id="tab-contexto" class="tab-content active">
+    <div class="section-title">Edad</div>
+    <div class="bar-row"><div class="bar-label">13 años</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:47%"></div></div><div class="bar-count">8</div></div>
+    <div class="bar-row"><div class="bar-label">14 años</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="bar-row"><div class="bar-label">15 años</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:24%"></div></div><div class="bar-count">4</div></div>
+    <div class="bar-row"><div class="bar-label">16 o más</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:12%"></div></div><div class="bar-count">2</div></div>
+    <div class="section-title">Tiempo en la escuela</div>
+    <div class="bar-row"><div class="bar-label">1 año</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:35%"></div></div><div class="bar-count">6</div></div>
+    <div class="bar-row"><div class="bar-label">2 años</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:35%"></div></div><div class="bar-count">6</div></div>
+    <div class="bar-row"><div class="bar-label">3 años o más</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:29%"></div></div><div class="bar-count">5</div></div>
+    <div class="section-title">Tecnología en casa</div>
+    <div class="bar-row"><div class="bar-label">WiFi</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:88%"></div></div><div class="bar-count">15</div></div>
+    <div class="bar-row"><div class="bar-label">Datos móviles</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:24%"></div></div><div class="bar-count">4</div></div>
+    <div class="bar-row"><div class="bar-label">Sin conexión (vacío)</div><div class="bar-bg"><div class="bar-fill c-gray" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="section-title">Dispositivos personales</div>
+    <div class="bar-row"><div class="bar-label">Solo celular</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:76%"></div></div><div class="bar-count">13</div></div>
+    <div class="bar-row"><div class="bar-label">Celular + compu</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="bar-row"><div class="bar-label">Celular + compu + tablet</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="bar-row"><div class="bar-label">Ninguno</div><div class="bar-bg"><div class="bar-fill c-coral" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="section-title">Ayuda en casa para las tareas</div>
+    <div class="bar-row"><div class="bar-label">Sí, sin problema</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:41%"></div></div><div class="bar-count">7</div></div>
+    <div class="bar-row"><div class="bar-label">A veces</div><div class="bar-bg"><div class="bar-fill c-amber" style="width:29%"></div></div><div class="bar-count">5</div></div>
+    <div class="bar-row"><div class="bar-label">No, solo/a</div><div class="bar-bg"><div class="bar-fill c-coral" style="width:29%"></div></div><div class="bar-count">5</div></div>
+    <div class="section-title">Uso de IA (ChatGPT, Claude, etc.)</div>
+    <div class="bar-row"><div class="bar-label">Sí, la uso</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:47%"></div></div><div class="bar-count">8</div></div>
+    <div class="bar-row"><div class="bar-label">La conozco pero no uso</div><div class="bar-bg"><div class="bar-fill c-amber" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="bar-row"><div class="bar-label">No la conozco</div><div class="bar-bg"><div class="bar-fill c-gray" style="width:35%"></div></div><div class="bar-count">6</div></div>
+  </div>
+
+  <!-- APRENDIZAJE -->
+  <div id="tab-aprendizaje" class="tab-content">
+    <div class="section-title">Temas de interés (múltiple)</div>
+    <div class="bar-row"><div class="bar-label">Derechos de las personas</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:47%"></div></div><div class="bar-count">8</div></div>
+    <div class="bar-row"><div class="bar-label">Gobiernos y política</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="bar-row"><div class="bar-label">Internet y tecnología</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:29%"></div></div><div class="bar-count">5</div></div>
+    <div class="bar-row"><div class="bar-label">Ambiente y naturaleza</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:24%"></div></div><div class="bar-count">4</div></div>
+    <div class="bar-row"><div class="bar-label">Igualdad y diversidad</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:24%"></div></div><div class="bar-count">4</div></div>
+    <div class="section-title">Formas de aprender mejor (múltiple)</div>
+    <div class="bar-row"><div class="bar-label">Trabajar en grupo</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:94%"></div></div><div class="bar-count">16</div></div>
+    <div class="bar-row"><div class="bar-label">Debatir y discutir</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="bar-row"><div class="bar-label">Casos reales</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:12%"></div></div><div class="bar-count">2</div></div>
+    <div class="bar-row"><div class="bar-label">Videos / documentales</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:24%"></div></div><div class="bar-count">4</div></div>
+    <div class="bar-row"><div class="bar-label">Buscar info con celular</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:47%"></div></div><div class="bar-count">8</div></div>
+    <div class="bar-row"><div class="bar-label">Leer y analizar textos</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="bar-row"><div class="bar-label">Crear contenido</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="section-title">Uso general de tecnología</div>
+    <div class="bar-row"><div class="bar-label">Todos los días, varios contextos</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:53%"></div></div><div class="bar-count">9</div></div>
+    <div class="bar-row"><div class="bar-label">Frecuentemente</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="bar-row"><div class="bar-label">Solo en la escuela</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="bar-row"><div class="bar-label">Casi no la uso</div><div class="bar-bg"><div class="bar-fill c-gray" style="width:12%"></div></div><div class="bar-count">2</div></div>
+    <div class="section-title">Celular en clase para aprender</div>
+    <div class="bar-row"><div class="bar-label">Sí, me gustaría</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:47%"></div></div><div class="bar-count">8</div></div>
+    <div class="bar-row"><div class="bar-label">A veces está bien</div><div class="bar-bg"><div class="bar-fill c-amber" style="width:35%"></div></div><div class="bar-count">6</div></div>
+    <div class="bar-row"><div class="bar-label">Prefiero no usarlo</div><div class="bar-bg"><div class="bar-fill c-gray" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="section-title">Qué necesitan para aprender mejor (múltiple)</div>
+    <div class="bar-row"><div class="bar-label">Consignas claras</div><div class="bar-bg"><div class="bar-fill c-green" style="width:65%"></div></div><div class="bar-count">11</div></div>
+    <div class="bar-row"><div class="bar-label">Más tiempo</div><div class="bar-bg"><div class="bar-fill c-green" style="width:12%"></div></div><div class="bar-count">2</div></div>
+    <div class="bar-row"><div class="bar-label">Ejemplos / modelos</div><div class="bar-bg"><div class="bar-fill c-green" style="width:24%"></div></div><div class="bar-count">4</div></div>
+    <div class="bar-row"><div class="bar-label">Clima más relajado</div><div class="bar-bg"><div class="bar-fill c-green" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="section-title">Ritmo de trabajo</div>
+    <div class="bar-row"><div class="bar-label">Rápido, me aburro</div><div class="bar-bg"><div class="bar-fill c-amber" style="width:12%"></div></div><div class="bar-count">2</div></div>
+    <div class="bar-row"><div class="bar-label">Ritmo normal</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:47%"></div></div><div class="bar-count">8</div></div>
+    <div class="bar-row"><div class="bar-label">Necesito más tiempo</div><div class="bar-bg"><div class="bar-fill c-coral" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="bar-row"><div class="bar-label">Depende del tema</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:35%"></div></div><div class="bar-count">6</div></div>
+  </div>
+
+  <!-- GRUPO -->
+  <div id="tab-grupo" class="tab-content">
+    <div class="section-title">Comodidad en el grupo</div>
+    <div class="bar-row"><div class="bar-label">Muy cómodo/a</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:12%"></div></div><div class="bar-count">2</div></div>
+    <div class="bar-row"><div class="bar-label">Bastante cómodo/a</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:59%"></div></div><div class="bar-count">10</div></div>
+    <div class="bar-row"><div class="bar-label">Ni cómodo/a ni incómodo/a</div><div class="bar-bg"><div class="bar-fill c-amber" style="width:24%"></div></div><div class="bar-count">4</div></div>
+    <div class="bar-row"><div class="bar-label">Incómodo/a</div><div class="bar-bg"><div class="bar-fill c-coral" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="section-title">Participación en clase</div>
+    <div class="bar-row"><div class="bar-label">Siempre hablo</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="bar-row"><div class="bar-label">Frecuentemente</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:12%"></div></div><div class="bar-count">2</div></div>
+    <div class="bar-row"><div class="bar-label">A veces</div><div class="bar-bg"><div class="bar-fill c-amber" style="width:65%"></div></div><div class="bar-count">11</div></div>
+    <div class="bar-row"><div class="bar-label">Casi nunca</div><div class="bar-bg"><div class="bar-fill c-coral" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="section-title">Forma preferida de trabajar</div>
+    <div class="bar-row"><div class="bar-label">Solo/a</div><div class="bar-bg"><div class="bar-fill c-gray" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="bar-row"><div class="bar-label">En parejas</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:41%"></div></div><div class="bar-count">7</div></div>
+    <div class="bar-row"><div class="bar-label">Grupos pequeños (3–4)</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:47%"></div></div><div class="bar-count">8</div></div>
+    <div class="bar-row"><div class="bar-label">Toda la clase junta</div><div class="bar-bg"><div class="bar-fill c-purple" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="section-title">Tipo de compañeros/as preferido</div>
+    <div class="bar-row"><div class="bar-label">Amigos/as cercanos/as</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:12%"></div></div><div class="bar-count">2</div></div>
+    <div class="bar-row"><div class="bar-label">Gente que trabaja en serio</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:47%"></div></div><div class="bar-count">8</div></div>
+    <div class="bar-row"><div class="bar-label">Gente con ideas diferentes</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:24%"></div></div><div class="bar-count">4</div></div>
+    <div class="bar-row"><div class="bar-label">No importa, cualquiera</div><div class="bar-bg"><div class="bar-fill c-blue" style="width:18%"></div></div><div class="bar-count">3</div></div>
+    <div class="section-title">Qué frena la participación</div>
+    <div class="bar-row"><div class="bar-label">Nada, me animo</div><div class="bar-bg"><div class="bar-fill c-teal" style="width:12%"></div></div><div class="bar-count">2</div></div>
+    <div class="bar-row"><div class="bar-label">Miedo a equivocarme / burlas</div><div class="bar-bg"><div class="bar-fill c-coral" style="width:24%"></div></div><div class="bar-count">4</div></div>
+    <div class="bar-row"><div class="bar-label">Timidez o vergüenza</div><div class="bar-bg"><div class="bar-fill c-coral" style="width:59%"></div></div><div class="bar-count">10</div></div>
+    <div class="bar-row"><div class="bar-label">Poco para aportar</div><div class="bar-bg"><div class="bar-fill c-amber" style="width:6%"></div></div><div class="bar-count">1</div></div>
+    <div class="bar-row"><div class="bar-label">Acaparan la palabra</div><div class="bar-bg"><div class="bar-fill c-amber" style="width:6%"></div></div><div class="bar-count">1</div></div>
+  </div>
+
+  <!-- ALERTAS -->
+  <div id="tab-alertas" class="tab-content">
+    <div class="section-title">Lo que funciona a favor</div>
+    <div class="alert-box green"><div class="alert-title">El grupo trabaja junto</div><div class="alert-body">16 de 17 prefieren trabajar en grupo — es el consenso más claro de toda la encuesta. Las actividades colaborativas van a tener muy buena recepción.</div></div>
+    <div class="alert-box green"><div class="alert-title">Buena conectividad general</div><div class="alert-body">15 tienen WiFi en casa. Las tareas digitales o búsquedas online son viables para la mayoría, con cuidado por los 3 sin dispositivo propio.</div></div>
+    <div class="alert-box green"><div class="alert-title">Clima grupal positivo</div><div class="alert-body">12 de 17 se sienten cómodos/as en el grupo. Es una base sólida para proponer trabajos más desafiantes o debates.</div></div>
+    <div class="alert-box blue"><div class="alert-title">Interés en derechos</div><div class="alert-body">El tema más elegido fue "Derechos de las personas" (8 votos), seguido de "Internet y tecnología" (5). Son buenos anclajes para la planificación.</div></div>
+    <div class="section-title">Aspectos a tener en cuenta</div>
+    <div class="alert-box amber"><div class="alert-title">La timidez es el principal freno</div><div class="alert-body">10 de 17 dijeron que la timidez o vergüenza les frena para hablar, y 4 más mencionaron miedo a equivocarse. Conviene crear rutinas de participación seguras antes de exponer al grupo entero.</div></div>
+    <div class="alert-box amber"><div class="alert-title">3 estudiantes sin dispositivo propio</div><div class="alert-body">Si se plantean actividades con celular, asegurarse de que siempre haya trabajo en dupla o grupo para que nadie quede afuera.</div></div>
+    <div class="alert-box amber"><div class="alert-title">5 estudiantes hacen tareas solos/as en casa</div><div class="alert-body">Sin apoyo familiar. Las consignas para el hogar deben ser muy claras y autoexplicativas.</div></div>
+    <div class="alert-box amber"><div class="alert-title">6 estudiantes no conocen herramientas de IA</div><div class="alert-body">Hay un 47% que ya usa IA y un 35% que ni la conoce. Hay una brecha de experiencia previa que conviene contemplar si se trabaja el tema.</div></div>
+    <div class="section-title">Lo que dijeron en sus palabras</div>
+    <div class="quote-block">no me gusta escribir cool</div>
+    <div class="quote-block">no me gusta hacer nada pero lo hago</div>
+    <div class="quote-block">sepan que yo soy vago pero si quiero aprende lo hago</div>
+    <div class="quote-block">si, no trabjar nunca asi uso el celular</div>
+    <div class="quote-block">que los profes no sean tan ortivas</div>
+    <div class="quote-block">no trabjar nunca y usar el celular</div>
+  </div>
+
+  <!-- ANÁLISIS -->
+  <div id="tab-analisis" class="tab-content">
+    <p class="analisis-intro">Análisis elaborado a partir de los resultados de la encuesta de diagnóstico. El objetivo es conocer al grupo para tomar decisiones pedagógicas fundamentadas sobre las tres clases de Ciudadanía y Participación.</p>
+
+    <div class="analisis-section">
+      <h2>Perfil del estudiante típico del grupo</h2>
+      <p>A partir de los datos relevados es posible construir un perfil representativo. Se trata, en su mayoría, de jóvenes de 13 años que llevan entre 1 y 2 años en la institución, con acceso a WiFi en casa y cuyo único dispositivo personal es el celular. En muchos casos no cuentan con apoyo adulto para realizar las tareas en el hogar.</p>
+      <div class="perfil-grid">
+        <div class="perfil-card"><div class="plabel">Edad más frecuente</div><div class="pvalue">13 años (47%)</div></div>
+        <div class="perfil-card"><div class="plabel">Dispositivo principal</div><div class="pvalue">Celular propio</div></div>
+        <div class="perfil-card"><div class="plabel">Trabaja mejor en</div><div class="pvalue">Grupos de 3–4</div></div>
+        <div class="perfil-card"><div class="plabel">Principal freno</div><div class="pvalue">Timidez o vergüenza</div></div>
+        <div class="perfil-card"><div class="plabel">Necesita</div><div class="pvalue">Consignas claras</div></div>
+        <div class="perfil-card"><div class="plabel">Tema de interés</div><div class="pvalue">Derechos (47%)</div></div>
+      </div>
+      <p>Este perfil indica un grupo con recursos tecnológicos básicos pero suficientes, que aprende mejor de manera colaborativa y con orientación explícita. La preferencia por trabajar con gente "que trabaja en serio" (8 de 17) sugiere que hay una disposición real hacia la tarea, aunque muchos estudiantes necesitan condiciones de seguridad para animarse a participar.</p>
+    </div>
+
+    <div class="analisis-section">
+      <h2>Conclusiones generales del grupo</h2>
+
+      <h3>La colaboración es el formato natural del grupo</h3>
+      <p>El dato más contundente de toda la encuesta es que 16 de 17 estudiantes prefieren trabajar en grupo. No es una leve inclinación: es casi unanimidad. Esto convierte el trabajo colaborativo no en una opción metodológica sino en el formato que mejor se alinea con cómo este grupo aprende. Las actividades individuales de larga duración probablemente generen resistencia o desenganche.</p>
+
+      <h3>Participan, pero con condiciones</h3>
+      <p>El 76% del grupo participa "a veces" o "casi nunca" en clase. Sin embargo, el principal motivo no es falta de interés sino timidez o vergüenza (10 de 17), seguido por miedo a equivocarse o ser ridiculizado (4 de 17). El problema no es motivacional sino de clima. El grupo tiene cosas para decir, pero necesita contextos que reduzcan el riesgo percibido de participar.</p>
+
+      <h3>La tecnología ya forma parte de su vida, pero de manera desigual</h3>
+      <p>El 82% usa tecnología frecuentemente o todos los días, y el mismo porcentaje estaría dispuesto a usar el celular en clase para aprender. Sin embargo, 3 estudiantes no tienen ningún dispositivo propio y 6 no conocen herramientas de IA. Esto indica que la tecnología puede ser un recurso pedagógico válido si se diseña con cuidado para no generar exclusión.</p>
+
+      <h3>Piden claridad, no menos exigencia</h3>
+      <p>El pedido más repetido fue "consignas claras" (11 de 17). No pidieron menos trabajo ni menos contenido: pidieron saber exactamente qué se espera de ellos. Esto es especialmente relevante considerando que 5 estudiantes resuelven las tareas solos en casa, sin adulto de referencia que pueda orientarlos.</p>
+
+      <h3>Lo que dicen cuando nadie les pide que sean "correctos"</h3>
+      <p>Las respuestas abiertas ofrecen una mirada sin filtro sobre cómo se posicionan frente al aprendizaje. Lejos de ser señales de desinterés, son declaraciones de autonomía: reconocen que no siempre quieren hacer algo, pero también que cuando se enganchan, lo hacen. Esa honestidad es un punto de partida pedagógico valioso.</p>
+
+      <div class="cita">"Sepan que yo soy vago pero si quiero aprende lo hago."<div class="cita-nota">Respuesta abierta, encuesta de diagnóstico.</div></div>
+      <div class="cita">"No me gusta hacer nada pero lo hago."<div class="cita-nota">Respuesta abierta, encuesta de diagnóstico.</div></div>
+      <div class="cita">"Que los profes no sean tan ortivas."<div class="cita-nota">Respuesta abierta, encuesta de diagnóstico.</div></div>
+
+      <p>Estas frases no son resistencia pura: son condiciones. Dicen que están dispuestos a participar si el ambiente es de confianza y si la propuesta los convoca. El desafío pedagógico es justamente ese: construir ese puente.</p>
+    </div>
+
+    <div class="analisis-section">
+      <h2>Propuesta para las tres clases</h2>
+      <p>Los datos de la encuesta permiten tomar decisiones fundamentadas sobre el diseño de los encuentros. A continuación se presenta una propuesta organizada en tres clases, construida desde lo que el grupo mostró que necesita y lo que le interesa.</p>
+
+      <div class="clase-card">
+        <div class="clase-num">Clase 1</div>
+        <div class="clase-titulo">Construir confianza para después construir conocimiento</div>
+        <div class="clase-body">Dado que la timidez es el principal freno para participar (10 de 17), la primera clase debe priorizar la construcción de un clima seguro antes de abordar contenido. Se propone iniciar con una devolución breve y honesta de los resultados de la encuesta: mostrarle al grupo qué dijeron entre todos, nombrando la timidez como algo compartido y válido. Esta "devolución en espejo" puede funcionar como punto de entrada para hablar de ciudadanía desde lo propio.<br><br>
+        La actividad central puede ser un trabajo en parejas donde cada uno le cuenta al otro algo que le parezca injusto o que cambiaría de su barrio, escuela o vida cotidiana. Luego, en grupos de 3–4 (el formato preferido), se comparten esas ideas y se buscan denominadores comunes. El plenario final no expone personas sino ideas ya procesadas grupalmente, reduciendo el riesgo de exposición individual.</div>
+        <div class="tags">
+          <span class="tag tag-teal">Trabajo en parejas y grupos</span>
+          <span class="tag tag-purple">Participación gradual</span>
+          <span class="tag tag-amber">Derechos desde lo cotidiano</span>
+        </div>
+      </div>
+
+      <div class="clase-card">
+        <div class="clase-num">Clase 2</div>
+        <div class="clase-titulo">Investigar un caso real con el celular como herramienta</div>
+        <div class="clase-body">El 47% del grupo aprende mejor buscando información con el celular, y el 82% estaría dispuesto a usarlo en clase. Esta clase puede aprovechar ese recurso de manera estructurada. Se propone trabajar sobre un caso real vinculado a derechos o a internet y tecnología —los dos temas más elegidos— como por ejemplo el derecho al acceso a la información, la privacidad digital o algún caso de derechos vulnerados cercano al contexto de los estudiantes.<br><br>
+        Los grupos de 3–4 reciben una consigna clara y acotada (¿qué pasó?, ¿qué derechos están en juego?, ¿qué harían ustedes?) con un tiempo definido para investigar y preparar una respuesta. La consigna debe incluir un ejemplo de cómo se vería una respuesta completa, dado que 4 estudiantes pidieron "ejemplos o modelos". Los 3 estudiantes sin dispositivo integran grupos donde otro comparte pantalla o material impreso de respaldo.</div>
+        <div class="tags">
+          <span class="tag tag-teal">Casos reales</span>
+          <span class="tag tag-purple">Celular como recurso pedagógico</span>
+          <span class="tag tag-amber">Consigna con modelo incluido</span>
+        </div>
+      </div>
+
+      <div class="clase-card">
+        <div class="clase-num">Clase 3</div>
+        <div class="clase-titulo">Producir algo con lo aprendido y cerrar el ciclo</div>
+        <div class="clase-body">La última clase puede ser una instancia de síntesis y producción grupal. El formato de producción colaborativa —una infografía simple, un afiche, un guión de audio, o un mini-video— puede ser atractivo si la consigna es clara y el tiempo alcanza. El objetivo no es la perfección del producto sino el proceso de discutir qué se quiere comunicar y cómo.<br><br>
+        Esta clase también es una oportunidad para cerrar el ciclo con una devolución: ¿qué aprendimos?, ¿qué cambiarían de cómo trabajamos? Dado que varios estudiantes expresaron abiertamente sus condiciones para participar ("si quiero aprendo, lo hago"), cerrar con una instancia de metacognición honesta puede fortalecer el vínculo y dejar sentadas las bases para lo que viene.</div>
+        <div class="tags">
+          <span class="tag tag-teal">Producción colaborativa</span>
+          <span class="tag tag-purple">Síntesis y cierre reflexivo</span>
+          <span class="tag tag-amber">Metacognición grupal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="analisis-section">
+      <h2>Criterios transversales para las tres clases</h2>
+      <p>Más allá de cada clase en particular, los datos de la encuesta sugieren principios que conviene sostener de manera consistente a lo largo de todo el trabajo:</p>
+      <p><strong>Siempre en grupos de 2 a 4.</strong> Es el formato preferido por la amplia mayoría y el que mejor distribuye la presión de participar.</p>
+      <p><strong>Consignas con ejemplo incluido.</strong> 11 de 17 estudiantes pidieron claridad en las consignas. Incluir un modelo de respuesta esperada no reduce la exigencia: la hace más accesible, especialmente para quienes trabajan solos en casa.</p>
+      <p><strong>Participación gradual.</strong> Primero en parejas, después en grupos, después al plenario. Este escalado reduce el riesgo de exposición y habilita la participación de quienes tienen más timidez.</p>
+      <p><strong>El celular como recurso, no como problema.</strong> Con cuidado de incluir a los 3 estudiantes sin dispositivo, el celular puede ser una herramienta legítima de aprendizaje en este grupo.</p>
+      <p><strong>Nombrar lo que el grupo dijo.</strong> Mostrarle al grupo que sus respuestas fueron leídas y tomadas en serio es en sí mismo un acto pedagógico. Genera confianza y demuestra que la encuesta no fue un trámite.</p>
+    </div>
+  </div>
+
+  <div class="footer">Informe de diagnóstico · Ciudadanía y Participación 2025</div>
+</div>
+
+<script>
+function showTab(name, el) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
